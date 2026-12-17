@@ -13,6 +13,7 @@ import { parser, GFM } from "@lezer/markdown";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MarkdownContent } from "../components/MarkdownPreview";
 import { resolveLocalImage } from "./localImages";
+import { renderMermaidPreview } from "./mermaidPreview";
 
 const markdownParser = parser.configure(GFM);
 
@@ -56,6 +57,11 @@ class MarkdownBlock extends WidgetType {
           () => image.dispatchEvent(new Event("error")),
         );
       } else if (image.complete) updateImage();
+    }
+    for (const diagram of element.querySelectorAll<HTMLElement>(
+      ".mermaid-block",
+    )) {
+      void renderMermaidPreview(diagram, view);
     }
     element.addEventListener("click", (event) => event.preventDefault());
     element.addEventListener("auxclick", (event) => event.preventDefault());
@@ -181,7 +187,9 @@ export const liveMarkdown = StateField.define<{
         ".live-markdown-block",
       );
       if (!block) return null;
-      const image = (event.target as HTMLElement).closest(".preview-image");
+      const visual = (event.target as HTMLElement).closest(
+        ".preview-image, .mermaid-block",
+      );
       const from = view.posAtDOM(block);
       const to = view.state
         .field(field)
@@ -189,8 +197,8 @@ export const liveMarkdown = StateField.define<{
       let initial = view.state.selection;
       view.dispatch({ selection: { anchor: from } });
       // Resolve on editable text, not the replacement widget's coarse boundary.
-      // Clamp because activating a tall image/list can move the old click below it.
-      let anchor = image
+      // Clamp because activating a tall widget can move the old click below it.
+      let anchor = visual
         ? from
         : Math.max(
             from,

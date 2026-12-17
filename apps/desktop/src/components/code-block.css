@@ -89,6 +89,21 @@
   overflow-wrap: normal;
   tab-size: 4;
 }
+.mermaid-block {
+  margin: 1em 0;
+}
+.mermaid-block img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 6px;
+  background: #fff;
+}
+.mermaid-status {
+  color: var(--muted);
+  font-size: 13px;
+}
 .writing-area .cm-editor .cm-line.cm-code-line {
   position: relative;
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;

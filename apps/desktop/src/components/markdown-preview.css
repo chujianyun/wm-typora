@@ -151,6 +151,8 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 .live-markdown-block.markdown-body {
+  /* Include nested paragraph margins in the widget height CodeMirror measures. */
+  display: flow-root;
   max-width: 100%;
   padding: 0;
   margin: 0;

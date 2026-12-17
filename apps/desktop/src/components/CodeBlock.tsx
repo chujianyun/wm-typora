@@ -13,6 +13,18 @@ export function CodeBlock({ children }: { children?: ReactNode }) {
   }
   const text = child.props.children;
   const label = /(?:^|\s)language-(\S+)/.exec(child.props.className ?? "")?.[1];
+  if (label?.toLowerCase() === "mermaid") {
+    return (
+      <div className="mermaid-block">
+        <div className="mermaid-status" role="status">
+          正在渲染 Mermaid 图表…
+        </div>
+        <pre hidden>
+          <code>{text}</code>
+        </pre>
+      </div>
+    );
+  }
   const language = label ? codeLanguage(label) : null;
   const tokens: ReactNode[] = [];
   let offset = 0;
